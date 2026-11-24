@@ -1,0 +1,17 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Banco de dados local
+*.db
+
+# Configuração local e editores
+.env
+.vscode/
+.idea/
+.DS_Store
