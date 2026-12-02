@@ -4,8 +4,7 @@ API REST do **FisioTech**, um app de estudo e prática de eletroterapia (TENS, N
 
 Trabalho A3 da UC de **Sistemas Distribuídos**. O app em si (telas e protótipo no Figma) é desenvolvido na UC de Usabilidade; este repositório é o backend.
 
-- [Documento inicial](docs/documento-inicial.md): tema, descrição e escopo
-- [Divisão de tarefas](docs/divisao-de-tarefas.md): quem faz o quê e o passo a passo para criar as rotas
+- [Documento inicial](docs/documento-inicial.md): tema, descrição, escopo e equipe
 
 ## Tecnologias
 

@@ -69,4 +69,4 @@ Cada camada só conversa com a seguinte. A rota não acessa o banco e o serviço
 
 ## Organização da equipe
 
-Cada integrante é dono de um recurso e implementa as três camadas dele, em uma branch própria, a partir de um exemplo de referência já pronto (Instituições). A entrega de cada um entra na `main` por pull request revisado. Os detalhes estão em [divisao-de-tarefas.md](divisao-de-tarefas.md).
+Cada integrante é dono de um recurso e implementa as três camadas dele, em uma branch própria, a partir de um exemplo de referência já pronto (Instituições). A entrega de cada um entra na `main` por pull request revisado.
