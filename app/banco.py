@@ -43,9 +43,22 @@ CREATE TABLE IF NOT EXISTS parametros (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     nome       TEXT NOT NULL,
     simbolo    TEXT NOT NULL,
+    unidade_nome TEXT,
     descricao  TEXT NOT NULL,
     faixa_min  REAL NOT NULL,
     faixa_max  REAL NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS controles_aparelho (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    aparelho_id     INTEGER NOT NULL,
+    parametro_id    INTEGER NOT NULL,
+    funcao          TEXT NOT NULL,
+    valor_padrao    REAL,
+    descricao_texto TEXT NOT NULL,
+    ordem           INTEGER NOT NULL,
+    FOREIGN KEY (aparelho_id) REFERENCES aparelhos(id),
+    FOREIGN KEY (parametro_id) REFERENCES parametros(id)
 );
 
 CREATE TABLE IF NOT EXISTS modulos (
@@ -71,6 +84,16 @@ def criar_tabelas():
     conexao = _conectar()
     try:
         conexao.executescript(TABELAS)
+
+        # Bancos já existentes também precisam receber a unidade por extenso.
+        colunas_parametros = {
+            coluna["name"]
+            for coluna in conexao.execute("PRAGMA table_info(parametros)")
+        }
+        if "unidade_nome" not in colunas_parametros:
+            conexao.execute(
+                "ALTER TABLE parametros ADD COLUMN unidade_nome TEXT"
+            )
     finally:
         conexao.close()
 
