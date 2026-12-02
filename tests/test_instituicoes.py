@@ -77,6 +77,13 @@ def test_dados_invalidos_devolvem_400(client):
     assert "nome" in resposta.json()["mensagem"]
 
 
+def test_id_grande_demais_devolve_400(client):
+    resposta = client.get(f"{URL}/99999999999999999999999")
+
+    assert resposta.status_code == 400
+    assert resposta.json() == {"mensagem": "Dados inválidos. Número grande demais."}
+
+
 def test_nome_repetido_devolve_400(client):
     client.post(URL, json=UFMG)
     outra = client.post(URL, json={"nome": "PUC Minas"}).json()

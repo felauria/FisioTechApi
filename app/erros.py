@@ -36,6 +36,11 @@ def configurar_erros(app: FastAPI):
         detalhes = "; ".join(f"{e['loc'][-1]}: {e['msg']}" for e in erro.errors())
         return _resposta(400, f"Dados inválidos. {detalhes}")
 
+    @app.exception_handler(OverflowError)
+    async def numero_grande_demais(_, erro):
+        # O banco não guarda números inteiros com mais de 19 dígitos.
+        return _resposta(400, "Dados inválidos. Número grande demais.")
+
     @app.exception_handler(Exception)
     async def erro_interno(_, erro):
         # O detalhe vai para o log do servidor, nunca para o cliente.

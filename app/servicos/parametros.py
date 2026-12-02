@@ -33,6 +33,7 @@ def criar(dados):
     id = repositorio.criar(
         dados.nome,
         dados.simbolo,
+        dados.unidade_nome,
         dados.descricao,
         dados.faixa_min,
         dados.faixa_max,
@@ -50,6 +51,7 @@ def atualizar(id, dados):
         id,
         dados.nome,
         dados.simbolo,
+        dados.unidade_nome,
         dados.descricao,
         dados.faixa_min,
         dados.faixa_max,
@@ -61,4 +63,11 @@ def atualizar(id, dados):
 # O DELETE de remover chama esta função.
 def remover(id):
     buscar(id)
+
+    # um parâmetro usado por um aparelho não pode sumir
+    if repositorio.em_uso(id):
+        raise RegraInvalida(
+            "Este parâmetro é usado por um aparelho e não pode ser removido."
+        )
+
     repositorio.remover(id)

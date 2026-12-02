@@ -30,6 +30,13 @@ class ParametroEntrada(BaseModel):
         examples=["Hz"]
     )
 
+    # nome da unidade por extenso (opcional), mostrado nos controles dos aparelhos
+    unidade_nome: str | None = Field(
+        default=None,
+        max_length=40,
+        examples=["hertz"]
+    )
+
     descricao: str = Field(
         min_length=2,
         max_length=500,

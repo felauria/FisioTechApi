@@ -25,7 +25,7 @@ app = FastAPI(
     title="FisioTech API",
     version="1.0.0",
     description=(
-        "API do FisioTech"
+        "API do FisioTech. "
         "Trabalho A3 de Sistemas Distribuídos."
     ),
     lifespan=ao_iniciar,

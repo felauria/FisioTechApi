@@ -11,6 +11,7 @@ URL = "/api/parametros"
 PARAMETRO = {
     "nome": "Frequência",
     "simbolo": "Hz",
+    "unidade_nome": "hertz",
     "descricao": "Frequência dos pulsos elétricos",
     "faixa_min": 1.0,
     "faixa_max": 100.0,

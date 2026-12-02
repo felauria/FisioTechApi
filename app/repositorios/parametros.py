@@ -17,27 +17,27 @@ def buscar(id):
     )
 
 
-def criar(nome, simbolo, descricao, faixa_min, faixa_max):
+def criar(nome, simbolo, unidade_nome, descricao, faixa_min, faixa_max):
     """Devolve o id do parâmetro criado."""
     return banco.executar(
         """
         INSERT INTO parametros
-        (nome, simbolo, descricao, faixa_min, faixa_max)
-        VALUES (?, ?, ?, ?, ?)
+        (nome, simbolo, unidade_nome, descricao, faixa_min, faixa_max)
+        VALUES (?, ?, ?, ?, ?, ?)
         """,
-        (nome, simbolo, descricao, faixa_min, faixa_max),
+        (nome, simbolo, unidade_nome, descricao, faixa_min, faixa_max),
     )
 
 
-def atualizar(id, nome, simbolo, descricao, faixa_min, faixa_max):
+def atualizar(id, nome, simbolo, unidade_nome, descricao, faixa_min, faixa_max):
     banco.executar(
         """
         UPDATE parametros
-        SET nome = ?, simbolo = ?, descricao = ?,
+        SET nome = ?, simbolo = ?, unidade_nome = ?, descricao = ?,
             faixa_min = ?, faixa_max = ?
         WHERE id = ?
         """,
-        (nome, simbolo, descricao, faixa_min, faixa_max, id),
+        (nome, simbolo, unidade_nome, descricao, faixa_min, faixa_max, id),
     )
 
 
@@ -46,3 +46,12 @@ def remover(id):
         "DELETE FROM parametros WHERE id = ?",
         (id,),
     )
+
+
+# Diz se algum controle de aparelho usa este parâmetro.
+def em_uso(id):
+    controle = banco.consultar_um(
+        "SELECT id FROM controles_aparelho WHERE parametro_id = ? LIMIT 1",
+        (id,),
+    )
+    return controle is not None

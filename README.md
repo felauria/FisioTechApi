@@ -67,11 +67,11 @@ app/
 ├── banco.py             conexão e tabelas do banco
 ├── erros.py             erros 400, 404 e 500
 ├── rotas/
-│   └── instituicoes.py
+│   └── instituicoes.py   (e pacientes, aparelhos, parametros, modulos)
 ├── servicos/
-│   └── instituicoes.py
+│   └── instituicoes.py   (idem)
 └── repositorios/
-    └── instituicoes.py
+    └── instituicoes.py   (idem)
 ```
 
 ## Rotas
@@ -86,13 +86,22 @@ Todas ficam sob `/api`. Cada recurso tem as mesmas cinco rotas:
 | PUT | `/{recurso}/{id}` | atualiza | 200 | 400, 404, 500 |
 | DELETE | `/{recurso}/{id}` | remove | 204 | 400, 404, 500 |
 
-| Recurso | Tela do protótipo | Situação |
+| Recurso | Tela do protótipo | Responsável |
 |---|---|---|
-| `/instituicoes` | S3, perfil de estudante | pronto (exemplo) |
-| `/pacientes` | G2, G3, G4 | a fazer |
-| `/aparelhos` | G5, P4 | a fazer |
-| `/parametros` | S6, dicionário de parâmetros | a fazer |
-| `/modulos` | S4, S5 | a fazer |
+| `/instituicoes` | S3, perfil de estudante | Felipe |
+| `/pacientes` | G2, G3, G4 | Pedro |
+| `/aparelhos` | G5, P4 | Daniela |
+| `/parametros` | S6, dicionário de parâmetros | Bernardo |
+| `/modulos` | S4, S5 | Gabriel |
+
+Além das cinco rotas, cada aparelho tem os seus controles (os botões do painel, cada um ligado a um parâmetro):
+
+| Verbo | Rota | O que faz | Sucesso | Erros |
+|---|---|---|---|---|
+| GET | `/aparelhos/{aparelho_id}/controles` | lista os controles | 200 | 400, 404, 500 |
+| GET | `/aparelhos/{aparelho_id}/controles/{controle_id}` | detalha um controle | 200 | 400, 404, 500 |
+| POST | `/aparelhos/{aparelho_id}/controles` | cadastra um controle | 201 | 400, 404, 500 |
+| DELETE | `/aparelhos/{aparelho_id}/controles/{controle_id}` | remove um controle | 204 | 400, 404, 500 |
 
 ## Códigos de status
 

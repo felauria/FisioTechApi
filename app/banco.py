@@ -28,8 +28,9 @@ CREATE TABLE IF NOT EXISTS instituicoes (
 CREATE TABLE IF NOT EXISTS pacientes (
     id               INTEGER PRIMARY KEY AUTOINCREMENT,
     nome             TEXT NOT NULL,
+    cpf              TEXT,
     data_nascimento  TEXT NOT NULL,
-    contato          TEXT
+    telefone         TEXT
 );
 
 CREATE TABLE IF NOT EXISTS aparelhos (
@@ -70,6 +71,14 @@ CREATE TABLE IF NOT EXISTS modulos (
 );
 """
 
+# Colunas que entraram depois. Quem já tinha o arquivo do banco criado
+# recebe estas colunas ao subir a API: (tabela, coluna, tipo)
+COLUNAS_NOVAS = [
+    ("parametros", "unidade_nome", "TEXT"),
+    ("pacientes", "cpf", "TEXT"),
+    ("pacientes", "telefone", "TEXT"),
+]
+
 # Datas são gravadas como texto, no formato "2000-01-31".
 sqlite3.register_adapter(date, date.isoformat)
 
@@ -85,15 +94,14 @@ def criar_tabelas():
     try:
         conexao.executescript(TABELAS)
 
-        # Bancos já existentes também precisam receber a unidade por extenso.
-        colunas_parametros = {
-            coluna["name"]
-            for coluna in conexao.execute("PRAGMA table_info(parametros)")
-        }
-        if "unidade_nome" not in colunas_parametros:
-            conexao.execute(
-                "ALTER TABLE parametros ADD COLUMN unidade_nome TEXT"
-            )
+        # Bancos já existentes também precisam receber as colunas novas.
+        for tabela, coluna, tipo in COLUNAS_NOVAS:
+            existentes = {
+                linha["name"]
+                for linha in conexao.execute(f"PRAGMA table_info({tabela})")
+            }
+            if coluna not in existentes:
+                conexao.execute(f"ALTER TABLE {tabela} ADD COLUMN {coluna} {tipo}")
     finally:
         conexao.close()
 
