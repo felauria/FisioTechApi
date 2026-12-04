@@ -5,13 +5,13 @@
 
 ## Equipe
 
-| Nome | RA | Responsabilidade |
-|---|---|---|
-| Felipe Lauria Fialho (líder) | 1261945833 | Esqueleto da API, Instituições, revisão e integração |
-| Pedro Freitas Rufino | 1242022027 | Pacientes |
-| Daniela Elaine da Silva de Oliveira | 1252211622222 | Aparelhos |
-| Bernardo Luiz Vieira Gomes | 1252211623081 | Parâmetros |
-| Gabriel Ramos da Silva | 1252211621112 | Módulos |
+| Nome | Responsabilidade |
+|---|---|
+| Felipe Lauria Fialho (líder) | Esqueleto da API, Instituições, revisão e integração |
+| Pedro Freitas Rufino | Pacientes |
+| Daniela Elaine da Silva de Oliveira | Aparelhos |
+| Bernardo Luiz Vieira Gomes | Parâmetros |
+| Gabriel Ramos da Silva | Módulos |
 
 ## Tema
 
