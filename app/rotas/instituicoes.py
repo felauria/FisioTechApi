@@ -18,6 +18,11 @@ class Instituicao(InstituicaoEntrada):
     id: int
 
 
+# O JSON que a API devolve ao remover: só a mensagem de confirmação
+class Mensagem(BaseModel):
+    mensagem: str = Field(examples=["Instituição deletada com sucesso."])
+
+
 # aqui embaixo estão as rotas da API
 # o fluxo é: rota -> serviço -> repositório -> banco
 
@@ -42,6 +47,8 @@ def atualizar(id: int, dados: InstituicaoEntrada):
     return servico.atualizar(id, dados)
 
 # rota DELETE para remover uma instituição
-@router.delete("/{id}", status_code=204, summary="Remove uma instituição")
+# devolve 200 (e não 204) porque responde com uma mensagem de confirmação
+@router.delete("/{id}", response_model=Mensagem, summary="Remove uma instituição")
 def remover(id: int):
     servico.remover(id)
+    return {"mensagem": "Instituição deletada com sucesso."}

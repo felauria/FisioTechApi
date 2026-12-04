@@ -7,7 +7,7 @@
 
 | Nome | RA | Responsabilidade |
 |---|---|---|
-| Felipe Lauria Fialho (líder) | 1261945833 | Esqueleto da API, Instituições (exemplo de referência), revisão e integração |
+| Felipe Lauria Fialho (líder) | 1261945833 | Esqueleto da API, Instituições, revisão e integração |
 | Pedro Freitas Rufino | 1242022027 | Pacientes |
 | Daniela Elaine da Silva de Oliveira | 1252211622222 | Aparelhos |
 | Bernardo Luiz Vieira Gomes | 1252211623081 | Parâmetros |

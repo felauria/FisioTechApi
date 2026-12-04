@@ -5,6 +5,19 @@ API REST do **FisioTech**, um app de estudo e prática de eletroterapia (TENS, N
 Trabalho A3 da UC de **Sistemas Distribuídos**. O app em si (telas e protótipo no Figma) é desenvolvido na UC de Usabilidade; este repositório é o backend.
 
 - [Documento inicial](docs/documento-inicial.md): tema, descrição, escopo e equipe
+- [Artigo (PDF)](https://drive.google.com/file/d/1drJr8b6Ecl4-MApcYaXIGh2VnJ35uF7L/view?usp=sharing)
+- [Vídeo de demonstração](https://drive.google.com/file/d/1iY7kPnqEB6SpPxd5ZOTKHhR4PufbSeuU/view?usp=sharing)
+- Swagger: <http://localhost:8000/docs>, com a API rodando (veja [Como rodar](#como-rodar))
+
+## Equipe
+
+Em ordem alfabética:
+
+- Bernardo Luiz Vieira Gomes
+- Daniela Elaine da Silva de Oliveira
+- Felipe Lauria Fialho
+- Gabriel Ramos da Silva
+- Pedro Freitas Rufino
 
 ## Tecnologias
 
@@ -83,7 +96,7 @@ Todas ficam sob `/api`. Cada recurso tem as mesmas cinco rotas:
 | GET | `/{recurso}/{id}` | busca um | 200 | 400, 404, 500 |
 | POST | `/{recurso}` | cadastra | 201 | 400, 500 |
 | PUT | `/{recurso}/{id}` | atualiza | 200 | 400, 404, 500 |
-| DELETE | `/{recurso}/{id}` | remove | 204 | 400, 404, 500 |
+| DELETE | `/{recurso}/{id}` | remove | 204 (em `/instituicoes`, 200 com mensagem) | 400, 404, 500 |
 
 | Recurso | Tela do protótipo | Responsável |
 |---|---|---|
@@ -106,14 +119,43 @@ Além das cinco rotas, cada aparelho tem os seus controles (os botões do painel
 
 | Status | Quando |
 |---|---|
-| 200 | leitura ou atualização com sucesso |
+| 200 | leitura ou atualização com sucesso; também a remoção de instituição, que devolve `{ "mensagem": "Instituição deletada com sucesso." }` |
 | 201 | registro criado |
-| 204 | registro removido |
+| 204 | registro removido, sem conteúdo na resposta |
 | 400 | dados inválidos ou regra do sistema violada |
 | 404 | registro não encontrado |
 | 500 | erro inesperado no servidor |
 
 Todo erro tem o mesmo formato:
+
+```json
+{ "mensagem": "Instituição não encontrada." }
+```
+
+## Forma de integração
+
+Qualquer cliente que fale HTTP consome a API: o app, o Swagger, o Postman, o `curl` ou outro sistema.
+
+- **Endereço base:** `http://localhost:8000/api`
+- **Formato:** os dados vão e voltam em JSON. Nos pedidos com corpo (POST e PUT), envie o cabeçalho `Content-Type: application/json`.
+- **Resposta:** o cliente decide o que fazer pelo código de status. Nos erros, a mensagem para mostrar ao usuário vem no campo `mensagem`.
+- **Contrato:** o Swagger, em `/docs`, mostra os campos de cada recurso, quais são obrigatórios e os retornos possíveis de cada rota. O mesmo contrato, em formato OpenAPI, fica em `/openapi.json`.
+
+Exemplo: cadastrar uma instituição.
+
+```bash
+curl -X POST http://localhost:8000/api/instituicoes \
+  -H "Content-Type: application/json" \
+  -d '{"nome": "Centro Universitário de Belo Horizonte", "sigla": "UniBH"}'
+```
+
+Resposta `201`:
+
+```json
+{ "nome": "Centro Universitário de Belo Horizonte", "sigla": "UniBH", "id": 1 }
+```
+
+Buscando um id que não existe (`GET /api/instituicoes/99`), a resposta é `404`:
 
 ```json
 { "mensagem": "Instituição não encontrada." }

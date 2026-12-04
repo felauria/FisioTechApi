@@ -53,10 +53,13 @@ def test_put_pode_manter_o_proprio_nome(client):
     assert resposta.status_code == 200
 
 
-def test_delete_remove_e_devolve_204(client):
+def test_delete_remove_e_devolve_200_com_mensagem(client):
     criada = client.post(URL, json=UFMG).json()
 
-    assert client.delete(f"{URL}/{criada['id']}").status_code == 204
+    resposta = client.delete(f"{URL}/{criada['id']}")
+
+    assert resposta.status_code == 200
+    assert resposta.json() == {"mensagem": "Instituição deletada com sucesso."}
     assert client.get(f"{URL}/{criada['id']}").status_code == 404
 
 
